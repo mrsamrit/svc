@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitLife Thailand | เริ่มต้นสุขภาพดีและรูปร่างในฝันของคุณ</title>
+    
+    <!-- Google Fonts: Prompt & Inter สำหรับภาษาไทยและอังกฤษที่อ่านง่าย ทันสมัย -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0B1120',      // น้ำเงินเข้มเกือบดำ (พื้นหลังหลัก)
+                            card: '#151E32',      // น้ำเงินเข้มสว่างขึ้น (การ์ด)
+                            mint: '#10B981',      // เขียวมิ้นต์พลังงาน (สีหลัก)
+                            mintLight: '#34D399', // เขียวมิ้นต์สว่าง
+                            orange: '#F97316',    // ส้มพลังงาน (สีรอง/เน้น)
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* สไตล์เสริมสำหรับ Glassmorphism และ Custom Scrollbar */
+        body {
+            background-color: #0B1120;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+        
+        .glass-nav {
+            background: rgba(11, 17, 32, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(21, 30, 50, 0.9), rgba(15, 23, 42, 0.95));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(16, 185, 129, 0.4);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 0 15px rgba(16, 185, 129, 0.15);
+        }
+
+        /* Custom Range Slider */
+        input[type="range"] {
+            -webkit-appearance: none;
+            background: rgba(255, 255, 255, 0.1);
+            height: 8px;
+            border-radius: 999px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #10B981;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        /* ซ่อน Scrollbar แนวนอนแต่ยังเลื่อนได้ */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-mint selection:text-brand-dark">
+
+    <!-- ==================== 1. NAVBAR ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- โลโก้ -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-mint to-emerald-400 flex items-center justify-center text-brand-dark font-extrabold text-xl shadow-lg shadow-brand-mint/30 group-hover:rotate-6 transition-transform">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <span class="text-2xl font-extrabold tracking-tight text-white">
+                        FIT<span class="text-brand-mint">LIFE</span>
+                    </span>
+                </a>
+
+                <!-- เมนูนำทาง (Desktop) -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#workouts" class="text-sm font-medium text-slate-300 hover:text-brand-mint transition-colors">รูปแบบการฝึก</a>
+                    <a href="#bmi-calculator" class="text-sm font-medium text-slate-300 hover:text-brand-mint transition-colors">คำนวณ BMI</a>
+                    <a href="#schedule" class="text-sm font-medium text-slate-300 hover:text-brand-mint transition-colors">ตารางฝึกซ้อม</a>
+                    <a href="#benefits" class="text-sm font-medium text-slate-300 hover:text-brand-mint transition-colors">ประโยชน์</a>
+                    <a href="#faq" class="text-sm font-medium text-slate-300 hover:text-brand-mint transition-colors">คำถามที่พบบ่อย</a>
+                </nav>
+
+                <!-- ปุ่มเริ่มต้นใช้งาน (Desktop) -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="#bmi-calculator" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-brand-mint to-emerald-500 hover:from-emerald-400 hover:to-brand-mint text-brand-dark font-bold text-sm shadow-lg shadow-brand-mint/25 transition-all transform hover:scale-105">
+                        เริ่มต้นใช้งานฟรี <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- ปุ่ม Hamburger (Mobile) -->
+                <button id="mobile-menu-btn" aria-label="เปิดเมนู" class="md:hidden p-2.5 rounded-xl bg-slate-800/80 text-slate-200 hover:text-brand-mint focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- เมนูนำทาง (Mobile Dropdown) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900/95 border-b border-slate-800 px-4 pt-2 pb-6 space-y-2">
+            <a href="#workouts" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-brand-mint">รูปแบบการฝึก</a>
+            <a href="#bmi-calculator" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-brand-mint">คำนวณ BMI</a>
+            <a href="#schedule" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-brand-mint">ตารางฝึกซ้อม</a>
+            <a href="#benefits" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-brand-mint">ประโยชน์</a>
+            <a href="#faq" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-brand-mint">คำถามที่พบบ่อย</a>
+            <div class="pt-3">
+                <a href="#bmi-calculator" class="mobile-link block w-full text-center px-5 py-3 rounded-xl bg-brand-mint text-brand-dark font-bold">
+                    เริ่มวางแผนออกกำลังกาย
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+        <!-- แสงตกแต่งพื้นหลัง (Ambient Glow) -->
+        <div class="absolute top-20 left-1/4 w-96 h-96 bg-brand-mint/20 rounded-full blur-[120px] -z-10 animate-pulse-slow"></div>
+        <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-brand-orange/15 rounded-full blur-[120px] -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- ฝั่งซ้าย: ข้อความสร้างแรงบันดาลใจ -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/80 border border-slate-700/80 text-brand-mint text-xs sm:text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-brand-mint animate-ping"></span>
+                        คู่มือสุขภาพและการออกกำลังกายสำหรับคนยุคใหม่
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-white">
+                        เปลี่ยนตัวเองเป็นคนใหม่ที่
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-mint via-emerald-300 to-brand-orange">
+                            แข็งแรงและมั่นใจกว่าเดิม
+                        </span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        ไม่ว่าคุณจะเริ่มต้นจากศูนย์ ต้องการลดไขมัน สร้างกล้ามเนื้อ หรือเพิ่มความยืดหยุ่น เราได้รวบรวมแนวทางการฝึกที่ถูกต้อง ตารางออกกำลังกาย และเครื่องมือวิเคราะห์สุขภาพไว้ให้คุณที่นี่ครบจบในที่เดียว
+                    </p>
+
+                    <!-- ปุ่ม Call-to-Action -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#schedule" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-brand-mint to-emerald-500 hover:from-emerald-400 hover:to-brand-mint text-brand-dark font-bold text-base shadow-xl shadow-brand-mint/25 transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-calendar-check"></i> เริ่มวางแผนออกกำลังกาย
+                        </a>
+                        <a href="#workouts" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-slate-800/90 hover:bg-slate-800 text-white border border-slate-700 font-semibold text-base transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-dumbbell text-brand-orange"></i> สำรวจรูปแบบการฝึก
+                        </a>
+                    </div>
+
+                    <!-- สถิติความน่าเชื่อถือ -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-white">4+</div>
+                            <div class="text-xs sm:text-sm text-slate-400">ศาสตร์การฝึกหลัก</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-brand-mint">100%</div>
+                            <div class="text-xs sm:text-sm text-slate-400">ทำตามได้จริงที่บ้าน</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-brand-orange">7 วัน</div>
+                            <div class="text-xs sm:text-sm text-slate-400">ตารางฝึกสมดุล</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ฝั่งขวา: กราฟิก / Illustration & Floating Dashboard Cards -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md">
+                        <!-- กรอบรูปภาพหลัก -->
+                        <div class="relative rounded-3xl overflow-hidden border-2 border-slate-700/70 shadow-2xl bg-slate-800 aspect-[4/5]">
+                            <img 
+                                src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80" 
+                                alt="การออกกำลังกายเพื่อสุขภาพที่แข็งแรง" 
+                                class="w-full h-full object-cover object-center opacity-90"
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x750/151E32/10B981?text=FITLIFE+WORKOUT';"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/20 to-transparent"></div>
+                            
+                            <!-- ข้อความด้านล่างรูป -->
+                            <div class="absolute bottom-5 left-5 right-5">
+                                <span class="px-3 py-1 rounded-lg bg-brand-orange text-white text-xs font-bold uppercase tracking-wider">Daily Motivation</span>
+                                <p class="text-white font-bold text-lg mt-2">"ความสม่ำเสมอคือกุญแจสำคัญ ไม่ใช่ความสมบูรณ์แบบ"</p>
+                            </div>
+                        </div>
+
+                        <!-- การ์ดลอย 1: อัตราการเต้นหัวใจ -->
+                        <div class="hidden sm:flex items-center gap-3 p-4 rounded-2xl bg-slate-900/95 border border-slate-700/80 shadow-xl absolute -left-8 top-10 animate-float">
+                            <div class="w-12 h-12 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-heart-pulse"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400">โซนเผาผลาญไขมัน</div>
+                                <div class="text-base font-bold text-white">135 - 155 <span class="text-xs font-normal text-slate-400">BPM</span></div>
+                            </div>
+                        </div>
+
+                        <!-- การ์ดลอย 2: แคลอรี่ที่เผาผลาญ -->
+                        <div class="hidden sm:flex items-center gap-3 p-4 rounded-2xl bg-slate-900/95 border border-slate-700/80 shadow-xl absolute -right-6 bottom-24 animate-float" style="animation-delay: 2s;">
+                            <div class="w-12 h-12 rounded-xl bg-brand-mint/20 text-brand-mint flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-fire-flame-curved"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400">เผาผลาญพลังงาน</div>
+                                <div class="text-base font-bold text-white">450+ <span class="text-xs font-normal text-slate-400">kcal / ครั้ง</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. POPULAR WORKOUT TYPES (FILTERABLE) ==================== -->
+    <section id="workouts" class="py-20 bg-slate-900/40 border-y border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- หัวข้อ Section -->
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
+                <span class="text-brand-mint font-bold text-sm uppercase tracking-widest">Workout Styles</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">รูปแบบการออกกำลังกายยอดนิยม</h2>
+                <p class="text-slate-400 text-base">
+                    เลือกรูปแบบการฝึกที่ตรงกับเป้าหมายของคุณ กดตัวกรองด้านล่างเพื่อดูโปรแกรมที่เหมาะสมที่สุด
+                </p>
+
+                <!-- ปุ่มตัวกรองตามเป้าหมาย (Interactive Filter) -->
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-4" id="workout-filters">
+                    <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-semibold bg-brand-mint text-brand-dark shadow-md shadow-brand-mint/20 transition-all">
+                        ทั้งหมด
+                    </button>
+                    <button data-filter="fat-loss" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">
+                        <i class="fa-solid fa-fire text-brand-orange mr-1"></i> ลดไขมัน
+                    </button>
+                    <button data-filter="muscle" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">
+                        <i class="fa-solid fa-dumbbell text-brand-mint mr-1"></i> สร้างกล้ามเนื้อ
+                    </button>
+                    <button data-filter="flexibility" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">
+                        <i class="fa-solid fa-spa text-sky-400 mr-1"></i> เพิ่มความยืดหยุ่น
+                    </button>
+                </div>
+            </div>
+
+            <!-- ตารางการ์ดรูปแบบการออกกำลังกาย -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="workout-grid">
+                
+                <!-- การ์ด 1: คาร์ดิโอ (Cardio) -->
+                <div class="workout-card glass-card rounded-3xl p-6 flex flex-col justify-between" data-goals="fat-loss">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-14 h-14 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-2xl">
+                                <i class="fa-solid fa-person-running"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                                ระดับ: ง่าย - ปานกลาง
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">คาร์ดิโอ (Cardio)</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                            การออกกำลังกายที่เน้นกระตุ้นอัตราการเต้นของหัวใจอย่างต่อเนื่อง เช่น วิ่ง ปั่นจักรยาน ว่ายน้ำ หรือเดินเร็ว
+                        </p>
+                        <div class="space-y-2 mb-6">
+                            <div class="text-xs font-semibold text-slate-300 uppercase tracking-wider">ประโยชน์หลัก:</div>
+                            <ul class="text-sm text-slate-300 space-y-1.5">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-mint text-xs"></i> เผาผลาญไขมันส่วนเกินได้ดี</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-mint text-xs"></i> เสริมความแข็งแรงหัวใจและปอด</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-mint text-xs"></i> เพิ่มความอึดและความทนทาน</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                        <span><i class="fa-regular fa-clock mr-1 text-brand-mint"></i> 30-45 นาที</span>
+                        <span class="text-brand-orange font-semibold">#ลดไขมัน</span>
+                    </div>
+                </div>
+
+                <!-- การ์ด 2: เวทเทรนนิ่ง (Weight Training) -->
+                <div class="workout-card glass-card rounded-3xl p-6 flex flex-col justify-between" data-goals="muscle fat-loss">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-14 h-14 rounded-2xl bg-brand-mint/15 text-brand-mint flex items-center justify-center text-2xl">
+                                <i class="fa-solid fa-dumbbell"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                                ระดับ: ปานกลาง - สูง
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">เวทเทรนนิ่ง (Weight Training)</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                            การฝึกต้านแรงโน้มถ่วงด้วยดัมเบล บาร์เบล เครื่องออกกำลังกาย หรือน้ำหนักตัว (Bodyweight) เพื่อสร้างมวลกล้ามเนื้อ
+                        </p>
+                        <div class="space-y-2 mb-6">
+                            <div class="text-xs font-semibold text-slate-300 uppercase tracking-wider">ประโยชน์หลัก:</div>
+                            <ul class="text-sm text-slate-300 space-y-1.5">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-mint text-xs"></i> สร้างกล้ามเนื้อให้กระชับได้สัดส่วน</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-mint text-xs"></i> เพิ่มอัตราการเผาผลาญพื้นฐาน (BMR)</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-mint text-xs"></i> เพิ่มความหนาแน่นของมวลกระดูก</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                        <span><i class="fa-regular fa-clock mr-1 text-brand-mint"></i> 45-60 นาที</span>
+                        <span class="text-brand-mint font-semibold">#สร้างกล้ามเนื้อ</span>
+                    </div>
+                </div>
+
+                <!-- การ์ด 3: โยคะและยืดเหยียด (Yoga & Stretching) -->
+                <div class="workout-card glass-card rounded-3xl p-6 flex flex-col justify-between" data-goals="flexibility">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-14 h-14 rounded-2xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-2xl">
+                                <i class="fa-solid fa-spa"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                                ระดับ: ทุกระดับ
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">โยคะและยืดเหยียด</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                            การฝึกท่าทางควบคู่กับการกำหนดลมหายใจ ช่วยคลายกล้ามเนื้อที่ตึงเครียดและสร้างสมดุลระหว่างร่างกายและจิตใจ
+                        </p>
+                        <div class="space-y-2 mb-6">
+                            <div class="text-xs font-semibold text-slate-300 uppercase tracking-wider">ประโยชน์หลัก:</div>
+                            <ul class="text-sm text-slate-300 space-y-1.5">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-mint text-xs"></i> เพิ่มความยืดหยุ่น ลดอาการออฟฟิศซินโดรม</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-mint text-xs"></i> ฝึกการทรงตัวและกล้ามเนื้อแกนกลาง</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-mint text-xs"></i> ลดความเครียด ช่วยให้นอนหลับดีขึ้น</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                        <span><i class="fa-regular fa-clock mr-1 text-brand-mint"></i> 20-45 นาที</span>
+                        <span class="text-sky-400 font-semibold">#เพิ่มความยืดหยุ่น</span>
+                    </div>
+                </div>
+
+                <!-- การ์ด 4: HIIT -->
+                <div class="workout-card glass-card rounded-3xl p-6 flex flex-col justify-between" data-goals="fat-loss muscle">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-14 h-14 rounded-2xl bg-brand-orange/15 text-brand-orange flex items-center justify-center text-2xl">
+                                <i class="fa-solid fa-bolt-lightning"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-400 border border-rose-500/30">
+                                ระดับ: เข้มข้นสูง
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">HIIT Training</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                            การฝึกแบบหนักสลับเบาในช่วงเวลาสั้นๆ (High-Intensity Interval Training) กระตุ้นระบบเผาผลาญขั้นสุดในเวลาจำกัด
+                        </p>
+                        <div class="space-y-2 mb-6">
+                            <div class="text-xs font-semibold text-slate-300 uppercase tracking-wider">ประโยชน์หลัก:</div>
+                            <ul class="text-sm text-slate-300 space-y-1.5">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-mint text-xs"></i> เบิร์นแคลอรี่ต่อเนื่องหลังฝึก (Afterburn)</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-mint text-xs"></i> ประหยัดเวลา ใช้เวลาเพียง 15-25 นาที</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-mint text-xs"></i> พัฒนาระบบหัวใจและพละกำลังพร้อมกัน</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                        <span><i class="fa-regular fa-clock mr-1 text-brand-mint"></i> 15-25 นาที</span>
+                        <span class="text-brand-orange font-semibold">#ลดไขมันเร่งด่วน</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. INTERACTIVE BMI CALCULATOR ==================== -->
+    <section id="bmi-calculator" class="py-20 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <span class="text-brand-orange font-bold text-sm uppercase tracking-widest">Health Assessment</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">คำนวณดัชนีมวลกาย (BMI) และรับคำแนะนำ</h2>
+                <p class="text-slate-400">กรอกข้อมูลน้ำหนักและส่วนสูงของคุณ เพื่อวิเคราะห์เกณฑ์สุขภาพและแนวทางการออกกำลังกายที่เหมาะสม</p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-10 shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    
+                    <!-- ฝั่งกรอกข้อมูล (Input Form) -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <!-- เลือกเพศ (เพื่อความสมบูรณ์ของ UI) -->
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">เพศ (สำหรับปรับคำแนะนำเบื้องต้น)</label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button type="button" id="gender-male" class="gender-btn py-3 px-4 rounded-xl border border-brand-mint bg-brand-mint/15 text-white font-semibold flex items-center justify-center gap-2 transition-all">
+                                    <i class="fa-solid fa-mars text-brand-mint"></i> ชาย
+                                </button>
+                                <button type="button" id="gender-female" class="gender-btn py-3 px-4 rounded-xl border border-slate-700 bg-slate-800/60 text-slate-300 font-semibold flex items-center justify-center gap-2 transition-all">
+                                    <i class="fa-solid fa-venus text-pink-400"></i> หญิง
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- น้ำหนัก (Weight) -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="weight-input" class="text-sm font-medium text-slate-300">น้ำหนักตัว (กิโลกรัม)</label>
+                                <div class="flex items-center gap-1 bg-slate-800 px-3 py-1 rounded-lg border border-slate-700">
+                                    <input type="number" id="weight-input" value="65" min="30" max="200" class="w-14 bg-transparent text-right font-bold text-brand-mint focus:outline-none">
+                                    <span class="text-xs text-slate-400">กก.</span>
+                                </div>
+                            </div>
+                            <input type="range" id="weight-slider" min="30" max="180" value="65" class="w-full">
+                        </div>
+
+                        <!-- ส่วนสูง (Height) -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="height-input" class="text-sm font-medium text-slate-300">ส่วนสูง (เซนติเมตร)</label>
+                                <div class="flex items-center gap-1 bg-slate-800 px-3 py-1 rounded-lg border border-slate-700">
+                                    <input type="number" id="height-input" value="170" min="120" max="220" class="w-14 bg-transparent text-right font-bold text-brand-mint focus:outline-none">
+                                    <span class="text-xs text-slate-400">ซม.</span>
+                                </div>
+                            </div>
+                            <input type="range" id="height-slider" min="130" max="215" value="170" class="w-full">
+                        </div>
+
+                        <button type="button" id="calculate-bmi-btn" class="w-full py-4 rounded-2xl bg-gradient-to-r from-brand-mint to-emerald-500 hover:from-emerald-400 hover:to-brand-mint text-brand-dark font-bold text-base shadow-lg shadow-brand-mint/20 transition-all transform active:scale-98">
+                            <i class="fa-solid fa-calculator mr-2"></i> วิเคราะห์ผลลัพธ์ทันที
+                        </button>
+                    </div>
+
+                    <!-- ฝั่งแสดงผลลัพธ์ (Result Box) -->
+                    <div class="lg:col-span-6 bg-slate-900/90 rounded-2xl p-6 sm:p-8 border border-slate-800 space-y-6">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-5">
+                            <div>
+                                <span class="text-xs uppercase tracking-wider text-slate-400">ค่าดัชนีมวลกายของคุณ (BMI)</span>
+                                <div class="text-4xl sm:text-5xl font-extrabold text-white mt-1" id="bmi-value">22.49</div>
+                            </div>
+                            <div class="text-right">
+                                <span id="bmi-badge" class="inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                                    น้ำหนักปกติ (สมส่วน)
+                                </span>
+                                <div class="text-xs text-slate-400 mt-2">เกณฑ์มาตรฐานคนเอเชีย</div>
+                            </div>
+                        </div>
+
+                        <!-- แถบวัดระดับ BMI แบบ Visual -->
+                        <div class="space-y-2">
+                            <div class="h-3 w-full rounded-full bg-slate-800 overflow-hidden flex">
+                                <div class="h-full bg-sky-400 w-[20%]" title="น้ำหนักน้อย (< 18.5)"></div>
+                                <div class="h-full bg-emerald-400 w-[30%]" title="สมส่วน (18.5 - 22.9)"></div>
+                                <div class="h-full bg-amber-400 w-[20%]" title="ท้วม (23.0 - 24.9)"></div>
+                                <div class="h-full bg-rose-500 w-[30%]" title="อ้วน (25.0+)"></div>
+                            </div>
+                            <div class="flex justify-between text-[11px] text-slate-400">
+                                <span>ผอม (&lt;18.5)</span>
+                                <span>ปกติ (18.5-22.9)</span>
+                                <span>ท้วม (23-24.9)</span>
+                                <span>อ้วน (25+)</span>
+                            </div>
+                        </div>
+
+                        <!-- คำแนะนำการออกกำลังกายเฉพาะบุคคล -->
+                        <div class="bg-slate-800/70 rounded-xl p-4 border border-slate-700/60 space-y-2">
+                            <div class="flex items-center gap-2 text-brand-mint font-bold text-sm">
+                                <i class="fa-solid fa-lightbulb"></i> คำแนะนำการออกกำลังกายสำหรับคุณ:
+                            </div>
+                            <p id="bmi-advice" class="text-sm text-slate-300 leading-relaxed">
+                                ยินดีด้วย! คุณมีน้ำหนักอยู่ในเกณฑ์สมส่วน แนะนำให้ออกกำลังกายแบบผสมผสาน (เวทเทรนนิ่ง 3 วัน + คาร์ดิโอ 2 วันต่อสัปดาห์) เพื่อรักษามวลกล้ามเนื้อและเพิ่มความฟิตของหัวใจ
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. WEEKLY WORKOUT PLAN (TAB SWITCHER) ==================== -->
+    <section id="schedule" class="py-20 bg-slate-900/40 border-y border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div class="space-y-3">
+                    <span class="text-brand-mint font-bold text-sm uppercase tracking-widest">Weekly Routine</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white">ตัวอย่างตารางฝึกซ้อมรายสัปดาห์</h2>
+                    <p class="text-slate-400 max-w-xl">
+                        วางแผนการฝึกอย่างเป็นระบบเพื่อให้กล้ามเนื้อได้พัฒนาและฟื้นตัวอย่างเต็มที่ เลือกระดับที่เหมาะกับคุณ:
+                    </p>
+                </div>
+
+                <!-- ปุ่มสลับระดับ (Beginner / Intermediate) -->
+                <div class="inline-flex p-1.5 rounded-2xl bg-slate-800 border border-slate-700 self-start md:self-auto">
+                    <button id="tab-beginner" class="plan-tab active px-5 py-2.5 rounded-xl text-sm font-bold bg-brand-mint text-brand-dark shadow transition-all">
+                        ระดับเริ่มต้น (Beginner)
+                    </button>
+                    <button id="tab-intermediate" class="plan-tab px-5 py-2.5 rounded-xl text-sm font-bold text-slate-300 hover:text-white transition-all">
+                        ระดับกลาง (Intermediate)
+                    </button>
+                </div>
+            </div>
+
+            <!-- ตารางแสดงผล 7 วัน (อัปเดตด้วย JavaScript) -->
+            <div id="schedule-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-4">
+                <!-- Content จะถูก Render ผ่าน JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. BENEFITS OF REGULAR EXERCISE ==================== -->
+    <section id="benefits" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="text-brand-orange font-bold text-sm uppercase tracking-widest">Why Exercise?</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">ประโยชน์ของการออกกำลังกายอย่างสม่ำเสมอ</h2>
+                <p class="text-slate-400">การขยับร่างกายเพียงวันละ 30 นาที ส่งผลดีต่อทั้งสุขภาพกายและสุขภาพใจอย่างมหาศาล</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- ด้านร่างกาย (Physical Health) -->
+                <div class="glass-card rounded-3xl p-8 border-t-4 border-t-brand-mint">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-mint/20 text-brand-mint flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-heart-circle-check"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white">ประโยชน์ด้านร่างกาย</h3>
+                            <p class="text-sm text-slate-400">Physical Well-being</p>
+                        </div>
+                    </div>
+
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-brand-mint/20 text-brand-mint flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">ควบคุมน้ำหนักและลดความเสี่ยงโรคเรื้อรัง</h4>
+                                <p class="text-sm text-slate-400">ช่วยลดความเสี่ยงโรคหัวใจ เบาหวานชนิดที่ 2 ความดันโลหิตสูง และไขมันในเลือด</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-brand-mint/20 text-brand-mint flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">เสริมสร้างกล้ามเนื้อและกระดูกให้แข็งแรง</h4>
+                                <p class="text-sm text-slate-400">ชะลอการสูญเสียมวลกล้ามเนื้อตามวัย ลดอาการปวดหลังและข้อต่อในชีวิตประจำวัน</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-brand-mint/20 text-brand-mint flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">เพิ่มพลังงานและความกระปรี้กระเปร่า</h4>
+                                <p class="text-sm text-slate-400">ช่วยให้ระบบไหลเวียนโลหิตลำเลียงออกซิเจนไปเลี้ยงส่วนต่างๆ ได้ดีขึ้น ไม่เหนื่อยง่าย</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- ด้านจิตใจ (Mental Health) -->
+                <div class="glass-card rounded-3xl p-8 border-t-4 border-t-brand-orange">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-orange/20 text-brand-orange flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white">ประโยชน์ด้านจิตใจและสมอง</h3>
+                            <p class="text-sm text-slate-400">Mental & Emotional Health</p>
+                        </div>
+                    </div>
+
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-brand-orange/20 text-brand-orange flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">หลั่งสารแห่งความสุข ลดความเครียดสะสม</h4>
+                                <p class="text-sm text-slate-400">กระตุ้นการหลั่งสารเอ็นดอร์ฟิน (Endorphins) และเซโรโทนิน ช่วยให้อารมณ์ดีและผ่อนคลาย</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-brand-orange/20 text-brand-orange flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">เพิ่มประสิทธิภาพการนอนหลับ</h4>
+                                <p class="text-sm text-slate-400">ช่วยให้หลับลึกและหลับได้เร็วขึ้น ทำให้ตื่นมาพร้อมความสดชื่นเต็มเปี่ยม</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-brand-orange/20 text-brand-orange flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">เสริมสร้างสมาธิและความมั่นใจในตนเอง</h4>
+                                <p class="text-sm text-slate-400">การเอาชนะเป้าหมายเล็กๆ ในการฝึกแต่ละวัน ช่วยสร้างวินัยและความภาคภูมิใจในตัวเอง</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. FAQ ACCORDION ==================== -->
+    <section id="faq" class="py-20 bg-slate-900/40 border-t border-slate-800/60">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 space-y-3">
+                <span class="text-brand-mint font-bold text-sm uppercase tracking-widest">FAQ</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">คำถามที่พบบ่อย</h2>
+                <p class="text-slate-400">ไขข้อสงสัยยอดฮิตสำหรับผู้ที่กำลังเริ่มต้นดูแลสุขภาพและออกกำลังกาย</p>
+            </div>
+
+            <div class="space-y-4" id="faq-container">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item glass-card rounded-2xl overflow-hidden">
+                    <button class="faq-btn w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+                        <span class="font-bold text-white text-base sm:text-lg">มือใหม่ควรเริ่มต้นออกกำลังกายสัปดาห์ละกี่วัน?</span>
+                        <i class="fa-solid fa-chevron-down text-brand-mint transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-slate-300 text-sm sm:text-base leading-relaxed border-t border-slate-800/60 pt-3">
+                        สำหรับผู้เริ่มต้น แนะนำให้เริ่มที่ <strong>3 - 4 วันต่อสัปดาห์</strong> ครั้งละประมาณ 30-45 นาที และควรมีวันพัก (Rest Day) สลับกันเพื่อให้กล้ามเนื้อได้ฟื้นฟู ป้องกันอาการบาดเจ็บและความเหนื่อยล้าสะสม เมื่อร่างกายปรับตัวได้แล้วจึงค่อยเพิ่มความเข้มข้นหรือจำนวนวันขึ้นครับ
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="faq-item glass-card rounded-2xl overflow-hidden">
+                    <button class="faq-btn w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+                        <span class="font-bold text-white text-base sm:text-lg">ออกกำลังกายช่วงเช้าหรือช่วงเย็นดีกว่ากัน?</span>
+                        <i class="fa-solid fa-chevron-down text-brand-mint transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-slate-300 text-sm sm:text-base leading-relaxed border-t border-slate-800/60 pt-3">
+                        <strong>ช่วงเวลาที่ดีที่สุดคือช่วงเวลาที่คุณสะดวกและทำได้อย่างสม่ำเสมอครับ</strong> การออกกำลังกายตอนเช้าช่วยให้ร่างกายตื่นตัวและเผาผลาญได้ดีตลอดวัน ส่วนตอนเย็นอุณหภูมิร่างกายและกล้ามเนื้อจะพร้อมเต็มที่ ทำให้มีแรงยกเวทหรือวิ่งได้นานขึ้น แต่ควรหลีกเลี่ยงการออกกำลังกายหนักๆ ก่อนนอนอย่างน้อย 2-3 ชั่วโมง
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="faq-item glass-card rounded-2xl overflow-hidden">
+                    <button class="faq-btn w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+                        <span class="font-bold text-white text-base sm:text-lg">ต้องการลดน้ำหนัก ควรทำคาร์ดิโออย่างเดียวหรือเล่นเวทด้วย?</span>
+                        <i class="fa-solid fa-chevron-down text-brand-mint transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-slate-300 text-sm sm:text-base leading-relaxed border-t border-slate-800/60 pt-3">
+                        แนะนำให้ทำ <strong>ทั้งสองอย่างควบคู่กัน</strong> ครับ เพราะคาร์ดิโอช่วยเผาผลาญแคลอรี่ได้ทันทีในขณะฝึก ส่วนเวทเทรนนิ่งช่วยสร้างและรักษามวลกล้ามเนื้อ ซึ่งเปรียบเสมือน "เตาเผาพลังงาน" ของร่างกาย ทำให้รูปร่างกระชับ ไม่ย้วย และป้องกันการกลับมาอ้วนซ้ำ (Yo-Yo Effect) ได้ดีกว่าการทำคาร์ดิโอเพียงอย่างเดียว
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="faq-item glass-card rounded-2xl overflow-hidden">
+                    <button class="faq-btn w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+                        <span class="font-bold text-white text-base sm:text-lg">ไม่มีอุปกรณ์เลย สามารถออกกำลังกายที่บ้านได้ไหม?</span>
+                        <i class="fa-solid fa-chevron-down text-brand-mint transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-slate-300 text-sm sm:text-base leading-relaxed border-t border-slate-800/60 pt-3">
+                        <strong>ได้แน่นอน 100% ครับ!</strong> การฝึกแบบ Bodyweight เช่น สควอท (Squats), วิดพื้น (Push-ups), แพลงก์ (Plank) หรือกระโดดตบ สามารถสร้างกล้ามเนื้อและเผาผลาญไขมันได้อย่างมีประสิทธิภาพโดยไม่ต้องใช้อุปกรณ์ใดๆ เพียงแค่มีเสื่อโยคะหรือพื้นที่ว่างเล็กๆ ในห้องก็เริ่มต้นได้ทันที
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CTA BANNER & FOOTER ==================== -->
+    <footer class="bg-slate-950 border-t border-slate-800/80 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- แบนเนอร์เชิญชวนก่อนจบหน้า -->
+            <div class="rounded-3xl bg-gradient-to-r from-emerald-600 to-teal-700 p-8 sm:p-12 mb-16 relative overflow-hidden shadow-2xl">
+                <div class="absolute right-0 top-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -mr-16 -mt-16"></div>
+                <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6 text-center lg:text-left">
+                    <div class="space-y-2 max-w-2xl">
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-white">พร้อมเริ่มต้นดูแลสุขภาพของคุณตั้งแต่วันนี้หรือยัง?</h3>
+                        <p class="text-emerald-100 text-sm sm:text-base">
+                            ก้าวแรกอาจดูยากเสมอ แต่ผลลัพธ์ของความมีสุขภาพดีคุ้มค่ากับทุกหยาดเหงื่อแน่นอน
+                        </p>
+                    </div>
+                    <a href="#bmi-calculator" class="px-8 py-4 rounded-2xl bg-brand-dark hover:bg-slate-900 text-white font-bold text-base shadow-xl transition-all transform hover:scale-105 whitespace-nowrap">
+                        เช็กสุขภาพ & เริ่มฝึกเลย <i class="fa-solid fa-arrow-up ml-1 text-brand-mint"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ข้อมูล Footer -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-slate-800/80">
+                <div class="md:col-span-2 space-y-4">
+                    <a href="#" class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-brand-mint flex items-center justify-center text-brand-dark font-extrabold text-lg">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <span class="text-xl font-extrabold tracking-tight text-white">
+                            FIT<span class="text-brand-mint">LIFE</span> THAILAND
+                        </span>
+                    </a>
+                    <p class="text-slate-400 text-sm max-w-md leading-relaxed">
+                        แพลตฟอร์มแบ่งปันความรู้ด้านการออกกำลังกาย โภชนาการ และการดูแลสุขภาพแบบองค์รวม เพื่อให้คนไทยทุกคนมีสุขภาพที่แข็งแรงและมีความสุขในทุกๆ วัน
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <a href="#" aria-label="Facebook" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-brand-mint hover:text-brand-dark text-slate-300 flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-brand-mint hover:text-brand-dark text-slate-300 flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#" aria-label="YouTube" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-brand-mint hover:text-brand-dark text-slate-300 flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">เมนูลัด</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#workouts" class="hover:text-brand-mint transition-colors">รูปแบบการออกกำลังกาย</a></li>
+                        <li><a href="#bmi-calculator" class="hover:text-brand-mint transition-colors">เครื่องมือคำนวณ BMI</a></li>
+                        <li><a href="#schedule" class="hover:text-brand-mint transition-colors">ตารางฝึกซ้อมรายสัปดาห์</a></li>
+                        <li><a href="#benefits" class="hover:text-brand-mint transition-colors">ประโยชน์ของการออกกำลังกาย</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">ข้อมูลเพิ่มเติม</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#faq" class="hover:text-brand-mint transition-colors">คำถามที่พบบ่อย (FAQ)</a></li>
+                        <li><span class="text-slate-500">คำแนะนำเพื่อการศึกษาเบื้องต้น</span></li>
+                        <li><span class="text-slate-500">ปรึกษาแพทย์หากมีโรคประจำตัว</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>&copy; 2026 FitLife Thailand. สงวนลิขสิทธิ์ทั้งหมด.</p>
+                <p>ออกแบบและพัฒนาเพื่อส่งเสริมสุขภาพที่ดีของทุกคน <i class="fa-solid fa-heart text-rose-500 mx-1"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT INTERACTIVITY ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Mobile Navigation Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                const isHidden = mobileMenu.classList.contains('hidden');
+                menuIcon.className = isHidden ? 'fa-solid fa-bars text-xl' : 'fa-solid fa-xmark text-xl';
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.className = 'fa-solid fa-bars text-xl';
+                });
+            });
+
+            // 2. Workout Filter Functionality
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const workoutCards = document.querySelectorAll('.workout-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // อัปเดตสถานะปุ่มที่ถูกเลือก
+                    filterBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-brand-mint', 'text-brand-dark', 'shadow-md', 'shadow-brand-mint/20');
+                        b.classList.add('bg-slate-800', 'text-slate-300');
+                    });
+                    btn.classList.add('active', 'bg-brand-mint', 'text-brand-dark', 'shadow-md', 'shadow-brand-mint/20');
+                    btn.classList.remove('bg-slate-800', 'text-slate-300');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    workoutCards.forEach(card => {
+                        const goals = card.getAttribute('data-goals');
+                        if (filterValue === 'all' || goals.includes(filterValue)) {
+                            card.style.display = 'flex';
+                            card.style.opacity = '0';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                            }, 50);
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // 3. Interactive BMI Calculator
+            const weightSlider = document.getElementById('weight-slider');
+            const weightInput = document.getElementById('weight-input');
+            const heightSlider = document.getElementById('height-slider');
+            const heightInput = document.getElementById('height-input');
+            const calcBtn = document.getElementById('calculate-bmi-btn');
+            const bmiValueEl = document.getElementById('bmi-value');
+            const bmiBadgeEl = document.getElementById('bmi-badge');
+            const bmiAdviceEl = document.getElementById('bmi-advice');
+            const genderBtns = document.querySelectorAll('.gender-btn');
+            let selectedGender = 'male';
+
+            // สลับเพศ
+            genderBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    genderBtns.forEach(b => {
+                        b.classList.remove('border-brand-mint', 'bg-brand-mint/15', 'text-white');
+                        b.classList.add('border-slate-700', 'bg-slate-800/60', 'text-slate-300');
+                    });
+                    btn.classList.add('border-brand-mint', 'bg-brand-mint/15', 'text-white');
+                    btn.classList.remove('border-slate-700', 'bg-slate-800/60', 'text-slate-300');
+                    selectedGender = btn.id === 'gender-male' ? 'male' : 'female';
+                    calculateBMI();
+                });
+            });
+
+            // เชื่อมค่า Slider กับช่อง Input
+            weightSlider.addEventListener('input', (e) => {
+                weightInput.value = e.target.value;
+                calculateBMI();
+            });
+            weightInput.addEventListener('input', (e) => {
+                if (e.target.value >= 30 && e.target.value <= 200) {
+                    weightSlider.value = e.target.value;
+                    calculateBMI();
+                }
+            });
+
+            heightSlider.addEventListener('input', (e) => {
+                heightInput.value = e.target.value;
+                calculateBMI();
+            });
+            heightInput.addEventListener('input', (e) => {
+                if (e.target.value >= 120 && e.target.value <= 220) {
+                    heightSlider.value = e.target.value;
+                    calculateBMI();
+                }
+            });
+
+            calcBtn.addEventListener('click', calculateBMI);
+
+            function calculateBMI() {
+                const weight = parseFloat(weightInput.value);
+                const heightCm = parseFloat(heightInput.value);
+
+                if (!weight || !heightCm || weight <= 0 || heightCm <= 0) return;
+
+                const heightM = heightCm / 100;
+                const bmi = weight / (heightM * heightM);
+                bmiValueEl.textContent = bmi.toFixed(2);
+
+                // เกณฑ์ BMI มาตรฐานเอเชีย
+                let category = '';
+                let badgeClass = '';
+                let advice = '';
+
+                if (bmi < 18.5) {
+                    category = 'น้ำหนักน้อยกว่าเกณฑ์ (ผอม)';
+                    badgeClass = 'bg-sky-500/20 text-sky-400 border-sky-500/30';
+                    advice = 'คุณมีน้ำหนักต่ำกว่าเกณฑ์ แนะนำให้เน้นการฝึก <strong>เวทเทรนนิ่ง (Weight Training)</strong> 3-4 วัน/สัปดาห์ ควบคู่กับการทานโปรตีนและพลังงานให้เพียงพอ เพื่อสร้างมวลกล้ามเนื้อและเพิ่มน้ำหนักอย่างมีคุณภาพ';
+                } else if (bmi >= 18.5 && bmi <= 22.9) {
+                    category = 'น้ำหนักปกติ (สมส่วน)';
+                    badgeClass = 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30';
+                    advice = 'ยอดเยี่ยม! คุณมีน้ำหนักอยู่ในเกณฑ์สมส่วน แนะนำให้ออกกำลังกายแบบผสมผสาน (<strong>เวทเทรนนิ่ง 3 วัน + คาร์ดิโอ 2 วัน</strong>) เพื่อรักษามวลกล้ามเนื้อ เพิ่มความฟิตของหัวใจ และสร้างความกระชับให้รูปร่าง';
+                } else if (bmi >= 23.0 && bmi <= 24.9) {
+                    category = 'น้ำหนักเกิน (ท้วม)';
+                    badgeClass = 'bg-amber-500/20 text-amber-400 border-amber-500/30';
+                    advice = 'คุณเริ่มมีน้ำหนักเกินเกณฑ์เล็กน้อย แนะนำให้ทำ <strong>คาร์ดิโอ 3-4 วัน/สัปดาห์</strong> (ครั้งละ 30-40 นาที) ร่วมกับ <strong>เวทเทรนนิ่ง 2 วัน</strong> และลดเครื่องดื่มรสหวานหรือของทอด จะช่วยให้กลับสู่เกณฑ์สมส่วนได้เร็วขึ้น';
+                } else {
+                    category = 'โรคอ้วน (ควรลดน้ำหนัก)';
+                    badgeClass = 'bg-rose-500/20 text-rose-400 border-rose-500/30';
+                    advice = 'แนะนำให้เริ่มต้นด้วย <strong>คาร์ดิโอแรงกระแทกต่ำ (Low-Impact)</strong> เช่น เดินเร็ว ปั่นจักรยาน หรือว่ายน้ำ 4-5 วัน/สัปดาห์ ครั้งละ 30-45 นาที เพื่อถนอมข้อเข่าและข้อเท้า ควบคู่กับการคุมอาหารและสร้างกล้ามเนื้อเบาๆ';
+                }
+
+                bmiBadgeEl.textContent = category;
+                bmiBadgeEl.className = `inline-block px-4 py-1.5 rounded-full text-sm font-bold border ${badgeClass}`;
+                bmiAdviceEl.innerHTML = advice;
+            }
+
+            // คำนวณครั้งแรกเมื่อโหลดหน้าเว็บ
+            calculateBMI();
+
+            // 4. Weekly Workout Plan Switcher (Beginner vs Intermediate)
+            const scheduleData = {
+                beginner: [
+                    { day: 'จันทร์', title: 'คาร์ดิโอเบาๆ', desc: 'เดินเร็วหรือปั่นจักรยาน 30 นาที', tag: 'Cardio', color: 'sky', icon: 'fa-person-walking' },
+                    { day: 'อังคาร', title: 'เวททั่วร่างกาย', desc: 'สควอท, วิดพื้นเข่า, แพลงก์ 3 เซ็ต', tag: 'Full Body', color: 'emerald', icon: 'fa-dumbbell' },
+                    { day: 'พุธ', title: 'วันพัก / ยืดเหยียด', desc: 'โยคะเบาๆ คลายกล้ามเนื้อ 20 นาที', tag: 'Recovery', color: 'purple', icon: 'fa-spa' },
+                    { day: 'พฤหัสบดี', title: 'คาร์ดิโอ + แกนกลาง', desc: 'เดินชัน 25 นาที + บริหารหน้าท้อง', tag: 'Core & Cardio', color: 'sky', icon: 'fa-heart-pulse' },
+                    { day: 'ศุกร์', title: 'เวททั่วร่างกาย', desc: 'เน้นท่าพื้นฐานสร้างความแข็งแรง 35 นาที', tag: 'Full Body', color: 'emerald', icon: 'fa-dumbbell' },
+                    { day: 'เสาร์', title: 'กิจกรรมอิสระ', desc: 'ว่ายน้ำ ปั่นจักรยาน หรือเดินสวนสาธารณะ', tag: 'Active', color: 'orange', icon: 'fa-bicycle' },
+                    { day: 'อาทิตย์', title: 'พักผ่อนเต็มที่', desc: 'ให้ร่างกายฟื้นฟูและนอนหลับให้เพียงพอ', tag: 'Rest Day', color: 'slate', icon: 'fa-bed' }
+                ],
+                intermediate: [
+                    { day: 'จันทร์', title: 'เวทส่วนบน (Upper)', desc: 'อก หลัง ไหล่ แขน 45-50 นาที', tag: 'Strength', color: 'emerald', icon: 'fa-dumbbell' },
+                    { day: 'อังคาร', title: 'HIIT เผาผลาญสูง', desc: 'ฝึกหนักสลับเบา 25 นาที + หน้าท้อง', tag: 'HIIT', color: 'orange', icon: 'fa-bolt-lightning' },
+                    { day: 'พุธ', title: 'เวทส่วนล่าง (Lower)', desc: 'ขา ก้น น่อง (Squat, Lunge) 50 นาที', tag: 'Leg Day', color: 'emerald', icon: 'fa-fire' },
+                    { day: 'พฤหัสบดี', title: 'โยคะ & Mobility', desc: 'ยืดเหยียดฟื้นฟูข้อต่อและกล้ามเนื้อ 30 นาที', tag: 'Flexibility', color: 'purple', icon: 'fa-spa' },
+                    { day: 'ศุกร์', title: 'เวททั่วร่าง (Circuit)', desc: 'ฝึกต่อเนื่องแบบ Circuit 45 นาที', tag: 'Full Body', color: 'emerald', icon: 'fa-dumbbell' },
+                    { day: 'เสาร์', title: 'คาร์ดิโอระยะยาว', desc: 'วิ่งจ็อกกิ้งหรือว่ายน้ำ 45-60 นาที', tag: 'Endurance', color: 'sky', icon: 'fa-person-running' },
+                    { day: 'อาทิตย์', title: 'พักผ่อนเต็มที่', desc: 'คลายกล้ามเนื้อและเตรียมพร้อมสัปดาห์ใหม่', tag: 'Rest Day', color: 'slate', icon: 'fa-bed' }
+                ]
+            };
+
+            const scheduleContainer = document.getElementById('schedule-container');
+            const tabBeginner = document.getElementById('tab-beginner');
+            const tabIntermediate = document.getElementById('tab-intermediate');
+
+            function renderSchedule(level) {
+                const days = scheduleData[level];
+                const colorMap = {
+                    sky: 'bg-sky-500/15 text-sky-400 border-sky-500/30',
+                    emerald: 'bg-brand-mint/15 text-brand-mint border-brand-mint/30',
+                    purple: 'bg-purple-500/15 text-purple-400 border-purple-500/30',
+                    orange: 'bg-brand-orange/15 text-brand-orange border-brand-orange/30',
+                    slate: 'bg-slate-700/40 text-slate-400 border-slate-600/40'
+                };
+
+                scheduleContainer.innerHTML = days.map(item => `
+                    <div class="glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-sm font-extrabold text-white">วัน${item.day}</span>
+                                <div class="w-8 h-8 rounded-lg ${colorMap[item.color]} flex items-center justify-center text-sm">
+                                    <i class="fa-solid ${item.icon}"></i>
+                                </div>
+                            </div>
+                            <h4 class="font-bold text-base text-white mb-1">${item.title}</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">${item.desc}</p>
+                        </div>
+                        <div class="pt-2">
+                            <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-semibold border ${colorMap[item.color]}">
+                                ${item.tag}
+                            </span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            tabBeginner.addEventListener('click', () => {
+                tabBeginner.classList.add('bg-brand-mint', 'text-brand-dark', 'shadow');
+                tabBeginner.classList.remove('text-slate-300');
+                tabIntermediate.classList.remove('bg-brand-mint', 'text-brand-dark', 'shadow');
+                tabIntermediate.classList.add('text-slate-300');
+                renderSchedule('beginner');
+            });
+
+            tabIntermediate.addEventListener('click', () => {
+                tabIntermediate.classList.add('bg-brand-mint', 'text-brand-dark', 'shadow');
+                tabIntermediate.classList.remove('text-slate-300');
+                tabBeginner.classList.remove('bg-brand-mint', 'text-brand-dark', 'shadow');
+                tabBeginner.classList.add('text-slate-300');
+                renderSchedule('intermediate');
+            });
+
+            // แสดงตารางระดับเริ่มต้นเป็นค่าเริ่มต้น
+            renderSchedule('beginner');
+
+            // 5. FAQ Accordion Toggle
+            const faqBtns = document.querySelectorAll('.faq-btn');
+            faqBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const content = btn.nextElementSibling;
+                    const icon = btn.querySelector('i');
+                    const isOpen = !content.classList.contains('hidden');
+
+                    // ปิดข้ออื่นๆ ทั้งหมดก่อน (ถ้าต้องการให้เปิดทีละข้อ)
+                    document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+                    document.querySelectorAll('.faq-btn i').forEach(i => i.style.transform = 'rotate(0deg)');
+
+                    if (!isOpen) {
+                        content.classList.remove('hidden');
+                        icon.style.transform = 'rotate(180deg)';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
